@@ -1,0 +1,124 @@
+/* ============================================================
+   Report Form Styles
+   ============================================================ */
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.report-form__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.report-form__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.report-form__input,
+.report-form__textarea,
+.report-form__select {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
+}
+
+.report-form__input:focus,
+.report-form__textarea:focus,
+.report-form__select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-ghost);
+  outline: none;
+}
+
+.report-form__input::placeholder,
+.report-form__textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.report-form__textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.report-form__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.report-form__select option {
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.report-form__geometry-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-primary-ghost);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  color: var(--color-primary-light);
+}
+
+.report-form__geometry-icon {
+  font-size: var(--font-size-lg);
+}
+
+.report-form__actions {
+  display: flex;
+  gap: var(--space-sm);
+  padding-top: var(--space-sm);
+}
+
+.report-form__btn {
+  flex: 1;
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-fast);
+  text-align: center;
+}
+
+.report-form__btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.report-form__btn--primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: var(--shadow-glow-primary);
+}
+
+.report-form__btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.report-form__btn--secondary {
+  background: var(--color-surface-hover);
+  color: var(--color-text-secondary);
+}
+
+.report-form__btn--secondary:hover {
+  background: var(--color-surface-active);
+  color: var(--color-text);
+}
