@@ -1,33 +1,120 @@
 // ============================================================
-// MapView — Main map container with tile layer
+// MapView — Main map with zones, inmate positions, and tracking
 // ============================================================
 
-import { MapContainer, TileLayer, ZoomControl } from 'react-leaflet';
-import { useReports } from '../../context/ReportContext';
+import { useEffect } from 'react';
+import { MapContainer, TileLayer, ZoomControl, Polygon, CircleMarker, Popup, Tooltip, useMap } from 'react-leaflet';
+import { useMonitoring } from '../../context/MonitoringContext';
 import {
-  MAP_DEFAULT_CENTER,
-  MAP_DEFAULT_ZOOM,
-  MAP_MIN_ZOOM,
-  MAP_MAX_ZOOM,
-  TILE_URL,
-  TILE_ATTRIBUTION,
+  MAP_DEFAULT_CENTER, MAP_DEFAULT_ZOOM,
+  MAP_MIN_ZOOM, MAP_MAX_ZOOM,
+  TILE_URL, TILE_ATTRIBUTION,
 } from '../../utils/constants';
 import DrawingControls from './DrawingControls';
-import ReportLayer from './ReportLayer';
-import MapBoundsHandler from './MapBoundsHandler';
 import 'leaflet/dist/leaflet.css';
 import '@geoman-io/leaflet-geoman-free/dist/leaflet-geoman.css';
 import './MapView.css';
 
+function MapResizer() {
+  const map = useMap();
+  useEffect(() => {
+    const resizeObserver = new ResizeObserver(() => {
+      map.invalidateSize();
+    });
+    const container = document.getElementById('map-container');
+    if (container) {
+      resizeObserver.observe(container);
+    }
+    return () => resizeObserver.disconnect();
+  }, [map]);
+  return null;
+}
+
+function ZoneLayer() {
+  const { zones } = useMonitoring();
+  if (!zones?.features) return null;
+
+  return zones.features.map((feature) => {
+    const coords = feature.geometry.coordinates[0].map(([lng, lat]) => [lat, lng]);
+    const isActive = feature.properties.status === 'activa';
+
+    return (
+      <Polygon
+        key={feature.id}
+        positions={coords}
+        pathOptions={{
+          color: isActive ? '#6366f1' : '#6b7280',
+          fillColor: isActive ? '#6366f1' : '#6b7280',
+          fillOpacity: 0.15,
+          weight: 2,
+          dashArray: isActive ? null : '8 4',
+        }}
+      >
+        <Tooltip permanent direction="center" className="zone-tooltip">
+          🏢 {feature.properties.name}
+        </Tooltip>
+        <Popup>
+          <div className="zone-popup">
+            <h3>🏢 {feature.properties.name}</h3>
+            <p>{feature.properties.description || 'Sin descripción'}</p>
+            <div className="zone-popup__meta">
+              <span>Estado: <strong>{feature.properties.status}</strong></span>
+              <span>Reos: <strong>{feature.properties.inmateCount}</strong></span>
+            </div>
+          </div>
+        </Popup>
+      </Polygon>
+    );
+  });
+}
+
+function InmateMarkers() {
+  const { positions } = useMonitoring();
+  if (!positions?.length) return null;
+
+  return positions.map((pos) => {
+    const isInside = pos.isInsideZone;
+    const color = isInside ? '#4ade80' : '#ef4444';
+
+    return (
+      <CircleMarker
+        key={pos.inmateId}
+        center={[pos.lat, pos.lng]}
+        radius={isInside ? 8 : 12}
+        pathOptions={{
+          color: color,
+          fillColor: color,
+          fillOpacity: 0.9,
+          weight: isInside ? 2 : 3,
+          className: isInside ? '' : 'marker-pulse',
+        }}
+      >
+        <Tooltip direction="top" offset={[0, -10]}>
+          <span>{isInside ? '🟢' : '🔴'} {pos.inmateName || pos.inmateId}</span>
+        </Tooltip>
+        <Popup>
+          <div className="inmate-popup">
+            <h3>{isInside ? '🟢' : '🚨'} {pos.inmateName}</h3>
+            <p><strong>Estado:</strong> {isInside ? 'Dentro de zona' : '⚠️ FUERA DE ZONA'}</p>
+            <p><strong>Zona:</strong> {pos.zoneName || 'No asignada'}</p>
+            <p><strong>Última posición:</strong> {new Date(pos.recordedAt).toLocaleTimeString()}</p>
+            {pos.accuracy && <p><strong>Precisión:</strong> {Math.round(pos.accuracy)}m</p>}
+          </div>
+        </Popup>
+      </CircleMarker>
+    );
+  });
+}
+
 export default function MapView({ onGeometryCreated }) {
-  const { loading } = useReports();
+  const { loading } = useMonitoring();
 
   return (
-    <div className="map-container" id="map-container">
+    <div className="map-container" id="map-container" style={{ height: '100%', width: '100%' }}>
       {loading && (
         <div className="map-loading">
           <div className="map-loading__spinner" />
-          Cargando reportes…
+          Cargando datos…
         </div>
       )}
 
@@ -39,10 +126,11 @@ export default function MapView({ onGeometryCreated }) {
         zoomControl={false}
         style={{ width: '100%', height: '100%' }}
       >
-        <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
+        <MapResizer />
+        <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} maxNativeZoom={19} maxZoom={MAP_MAX_ZOOM} />
         <ZoomControl position="bottomright" />
-        <MapBoundsHandler />
-        <ReportLayer />
+        <ZoneLayer />
+        <InmateMarkers />
         <DrawingControls onGeometryCreated={onGeometryCreated} />
       </MapContainer>
     </div>

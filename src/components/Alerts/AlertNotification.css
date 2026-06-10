@@ -1,0 +1,226 @@
+/* ============================================================
+   AlertNotification — Full-screen breach alert popup
+   Premium dark-mode · GeoGuard Monitoring System
+   ============================================================ */
+
+.alert-notification {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(180, 20, 20, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: alertFlash 0.6s ease;
+}
+
+@keyframes alertFlash {
+  0%   { background: rgba(220, 30, 30, 0.5); }
+  30%  { background: rgba(180, 20, 20, 0.06); }
+  60%  { background: rgba(200, 25, 25, 0.18); }
+  100% { background: rgba(180, 20, 20, 0.12); }
+}
+
+/* ─── Alert card with rotating gradient border ─── */
+
+.alert-notification__card {
+  background:
+    linear-gradient(170deg, #120a18 0%, #0d0a14 35%, #0a0810 70%, #10080e 100%);
+  border: 2px solid transparent;
+  border-radius: var(--radius-xl);
+  padding: 40px 36px;
+  max-width: 440px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-clip: padding-box;
+  box-shadow:
+    0 0 50px rgba(239, 68, 68, 0.3),
+    0 0 120px rgba(239, 68, 68, 0.1),
+    0 25px 60px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: cardSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Rotating gradient border pseudo-element */
+.alert-notification__card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius-xl) + 2px);
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    #ef4444,
+    #dc2626,
+    rgba(239, 68, 68, 0.3),
+    transparent,
+    rgba(239, 68, 68, 0.3),
+    #dc2626,
+    #ef4444
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gradient-rotate 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Inner ambient glow */
+.alert-notification__card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(239, 68, 68, 0.5) 30%,
+    rgba(248, 113, 113, 0.7) 50%,
+    rgba(239, 68, 68, 0.5) 70%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+@keyframes cardSlideUp {
+  from {
+    transform: translateY(50px) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ─── Pulse ring — dramatic radial glow ─── */
+
+.alert-notification__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(239, 68, 68, 0.25) 0%,
+    rgba(220, 38, 38, 0.12) 35%,
+    transparent 70%
+  );
+  animation: pulseRing 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+/* ─── Alert icon — dramatic shake ─── */
+
+.alert-notification__icon {
+  font-size: 4.5rem;
+  margin-bottom: 14px;
+  animation: shake 0.4s ease infinite alternate;
+  position: relative;
+  text-shadow:
+    0 0 20px rgba(239, 68, 68, 0.6),
+    0 0 40px rgba(239, 68, 68, 0.3);
+  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.5));
+}
+
+@keyframes shake {
+  0%   { transform: rotate(-8deg) scale(1.02); }
+  100% { transform: rotate(8deg) scale(0.98); }
+}
+
+/* ─── Title ─── */
+
+.alert-notification__title {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--danger);
+  margin: 0 0 28px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow:
+    0 0 24px rgba(239, 68, 68, 0.6),
+    0 0 50px rgba(239, 68, 68, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+  position: relative;
+}
+
+/* ─── Details section ─── */
+
+.alert-notification__details {
+  text-align: left;
+  position: relative;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: var(--radius-md);
+  padding: 4px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.alert-notification__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease;
+}
+
+.alert-notification__row:last-child {
+  border-bottom: none;
+}
+
+.alert-notification__row:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ─── Labels & values ─── */
+
+.alert-notification__label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.alert-notification__value {
+  color: var(--text-bright);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+/* ─── Distance — danger highlight ─── */
+
+.alert-notification__distance {
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-shadow:
+    0 0 12px rgba(248, 113, 113, 0.5),
+    0 0 24px rgba(239, 68, 68, 0.25);
+}

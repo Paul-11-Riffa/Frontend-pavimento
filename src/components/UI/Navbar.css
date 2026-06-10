@@ -1,49 +1,67 @@
 /* ============================================================
-   Navbar Styles
+   Navbar — GeoGuard Monitoring System
+   Premium dark glass navbar with security-dashboard aesthetic
    ============================================================ */
 
 .navbar {
-  height: var(--navbar-height);
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--space-lg);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  z-index: var(--z-navbar);
+  padding: 0 24px;
+  background: rgba(10, 14, 28, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--border) 20%,
+    var(--border-accent) 50%,
+    var(--border) 80%,
+    transparent 100%
+  ) 1;
+  z-index: 200;
   flex-shrink: 0;
+  position: relative;
 }
 
+/* ── Brand ───────────────────────────────────────────────────── */
 .navbar__brand {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 10px;
 }
 
 .navbar__logo {
-  font-size: var(--font-size-xl);
+  font-size: 1.35rem;
   display: flex;
   align-items: center;
+  color: var(--accent-light);
+  filter: drop-shadow(0 0 6px var(--accent-glow));
 }
 
 .navbar__title {
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-bright);
   letter-spacing: -0.02em;
 }
 
 .navbar__subtitle {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
-  font-weight: var(--font-weight-normal);
-  margin-left: var(--space-xs);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  margin-left: 6px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
+/* ── Navigation links ────────────────────────────────────────── */
 .navbar__nav {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 4px;
 }
 
 .navbar__link {
@@ -52,35 +70,55 @@
   gap: 6px;
   padding: 8px 16px;
   border-radius: var(--radius-md);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary);
-  transition: all var(--transition-fast);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease,
+              background 0.2s ease,
+              box-shadow 0.2s ease;
   text-decoration: none;
+  position: relative;
 }
 
 .navbar__link:hover {
-  color: var(--color-text);
-  background: var(--color-surface-hover);
+  color: var(--text-primary);
+  background: var(--bg-elevated);
 }
 
 .navbar__link--active {
-  color: var(--color-primary-light);
-  background: var(--color-primary-ghost);
+  color: var(--accent-light);
+  background: rgba(99, 102, 241, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.15);
 }
 
+/* Accent underline for active link */
+.navbar__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* ── Right section ───────────────────────────────────────────── */
 .navbar__right {
   display: flex;
   align-items: center;
-  gap: var(--space-md);
+  gap: 16px;
 }
 
+/* ── Health indicator ────────────────────────────────────────── */
 .navbar__health {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
 }
 
 .navbar__health-dot {
@@ -90,18 +128,26 @@
   flex-shrink: 0;
 }
 
+/* OK — steady green with breathing glow */
 .navbar__health-dot--ok {
-  background: var(--color-success);
-  box-shadow: 0 0 8px var(--color-success);
+  background: var(--success);
+  box-shadow: 0 0 6px var(--success),
+              0 0 12px rgba(52, 211, 153, 0.3);
+  animation: glow-breathe 3s ease-in-out infinite;
 }
 
+/* Error — red with urgent pulse */
 .navbar__health-dot--error {
-  background: var(--color-error);
-  box-shadow: 0 0 8px var(--color-error);
-  animation: pulse 2s infinite;
+  background: var(--danger);
+  box-shadow: 0 0 6px var(--danger),
+              0 0 14px rgba(248, 113, 113, 0.4);
+  animation: pulse-dot 1.5s ease-in-out infinite;
 }
 
+/* Loading — amber with soft pulse */
 .navbar__health-dot--loading {
-  background: var(--color-warning);
-  animation: pulse 1s infinite;
+  background: var(--warning);
+  box-shadow: 0 0 6px var(--warning),
+              0 0 10px rgba(251, 191, 36, 0.3);
+  animation: pulse 2s ease-in-out infinite;
 }

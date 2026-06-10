@@ -1,14 +1,15 @@
 /* ============================================================
-   Modal Styles
+   Modal — Premium dark-mode styles
    ============================================================ */
 
 .modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: var(--z-modal-backdrop);
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(4px);
-  animation: fadeIn var(--transition-fast) ease-out;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn 0.15s ease-out;
 }
 
 .modal {
@@ -21,25 +22,65 @@
   max-width: 520px;
   max-height: 85vh;
   overflow-y: auto;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-accent);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
-  animation: scaleIn var(--transition-normal) ease-out;
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(99, 102, 241, 0.06);
+  animation: scaleIn 0.25s ease-out;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Scrollbar styling for modal */
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 117, 175, 0.3);
 }
 
 .modal__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-lg);
-  border-bottom: 1px solid var(--color-border);
+  padding: 20px 24px;
+  border-bottom: 1px solid transparent;
+  background-image: linear-gradient(var(--bg-card-solid), var(--bg-card-solid)),
+                     linear-gradient(90deg, transparent, var(--accent), transparent);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.modal__header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.4), transparent);
 }
 
 .modal__title {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  letter-spacing: 0.01em;
 }
 
 .modal__close {
@@ -49,25 +90,38 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xl);
-  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .modal__close:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-text);
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.12);
+}
+
+.modal__close:active {
+  transform: scale(0.92);
 }
 
 .modal__body {
-  padding: var(--space-lg);
+  padding: 24px;
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .modal__footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
-  border-top: 1px solid var(--color-border);
+  gap: 10px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: rgba(10, 14, 26, 0.3);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
 }

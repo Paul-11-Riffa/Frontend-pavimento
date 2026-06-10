@@ -1,5 +1,5 @@
 // ============================================================
-// DrawingControls — Leaflet-Geoman integration for drawing
+// DrawingControls — Geoman integration for drawing zone polygons
 // ============================================================
 
 import { useEffect, useRef } from 'react';
@@ -10,22 +10,20 @@ export default function DrawingControls({ onGeometryCreated }) {
   const map = useMap();
   const callbackRef = useRef(onGeometryCreated);
 
-  // Keep the callback ref current without re-running the effect
   useEffect(() => {
     callbackRef.current = onGeometryCreated;
   }, [onGeometryCreated]);
 
   useEffect(() => {
-    // Add Geoman controls
     map.pm.addControls({
       position: 'topright',
       drawMarker: false,
       drawCircle: false,
       drawCircleMarker: false,
-      drawRectangle: false,
+      drawRectangle: false, // <-- Deshabilitado, solo polígonos libres
       drawText: false,
       drawPolygon: true,
-      drawPolyline: true,
+      drawPolyline: false,   // No lines — zones must be polygons
       editMode: false,
       dragMode: false,
       cutPolygon: false,
@@ -33,35 +31,23 @@ export default function DrawingControls({ onGeometryCreated }) {
       rotateMode: false,
     });
 
-    // Configure draw style
     map.pm.setGlobalOptions({
       pathOptions: {
-        color: '#6366f1',
-        fillColor: '#6366f1',
+        color: '#f43f5e',
+        fillColor: '#f43f5e',
         fillOpacity: 0.2,
         weight: 3,
       },
       tooltips: true,
-      templineStyle: {
-        color: '#818cf8',
-        dashArray: '6',
-      },
-      hintlineStyle: {
-        color: '#818cf8',
-        dashArray: '6',
-      },
+      templineStyle: { color: '#fb7185', dashArray: '6' },
+      hintlineStyle: { color: '#fb7185', dashArray: '6' },
     });
 
-    // Customize toolbar tooltips to Spanish
     map.pm.setLang('es');
 
-    // Handle shape creation
     function handleCreate(e) {
       const layer = e.layer;
       const geojson = layer.toGeoJSON();
-
-      // Remove the drawn layer — we'll re-render it via the GeoJSON layer
-      // after the report is created
       map.removeLayer(layer);
 
       if (callbackRef.current) {

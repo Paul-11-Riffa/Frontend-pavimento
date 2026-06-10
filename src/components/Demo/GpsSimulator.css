@@ -1,0 +1,151 @@
+/* ============================================================
+   GpsSimulator — Premium dark-mode styles
+   ============================================================ */
+
+.gps-simulator {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(99, 117, 175, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.gps-simulator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.25), transparent);
+}
+
+.gps-simulator:hover {
+  border-color: var(--border-accent);
+}
+
+.simulator-header h3 {
+  color: var(--text-bright);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: 0.01em;
+}
+
+.simulator-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin: 0 0 24px;
+}
+
+.simulator-modes {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.simulator-mode-btn {
+  flex: 1;
+  padding: 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.simulator-mode-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.simulator-mode-btn:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(99, 117, 175, 0.25);
+  color: var(--text-primary);
+}
+
+.simulator-mode-btn:hover::before {
+  opacity: 1;
+}
+
+.simulator-mode-btn.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(99, 102, 241, 0.06));
+  border-color: var(--accent);
+  color: var(--accent-light);
+  box-shadow:
+    0 0 16px rgba(99, 102, 241, 0.12),
+    inset 0 1px 0 rgba(99, 102, 241, 0.15);
+}
+
+.simulator-mode-btn.active::before {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, transparent 60%);
+}
+
+.simulator-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.simulator-actions .btn {
+  width: 100%;
+  justify-content: center;
+  padding: 14px;
+  font-size: 0.9rem;
+}
+
+.simulator-result {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeInUp 0.3s ease-out;
+  position: relative;
+  letter-spacing: 0.02em;
+}
+
+.simulator-result.inside {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(52, 211, 153, 0.04));
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--success);
+  box-shadow:
+    0 0 20px rgba(52, 211, 153, 0.08),
+    inset 0 1px 0 rgba(52, 211, 153, 0.12);
+  text-shadow: 0 0 12px rgba(52, 211, 153, 0.25);
+}
+
+.simulator-result.outside {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.1), rgba(248, 113, 113, 0.04));
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  color: var(--danger);
+  box-shadow:
+    0 0 20px rgba(248, 113, 113, 0.08),
+    inset 0 1px 0 rgba(248, 113, 113, 0.12);
+  text-shadow: 0 0 12px rgba(248, 113, 113, 0.25);
+  animation: fadeInUp 0.3s ease-out, pulse-badge 2s ease-in-out infinite;
+}
