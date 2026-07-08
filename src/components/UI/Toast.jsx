@@ -3,13 +3,14 @@
 // ============================================================
 
 import { useToast } from '../../context/ToastContext';
+import { CheckCircle2, XCircle, AlertTriangle, Info } from 'lucide-react';
 import './Toast.css';
 
 const ICONS = {
-  success: '✅',
-  error: '❌',
-  warning: '⚠️',
-  info: 'ℹ️',
+  success: <CheckCircle2 size={20} className="lucide-icon" />,
+  error: <XCircle size={20} className="lucide-icon" />,
+  warning: <AlertTriangle size={20} className="lucide-icon" />,
+  info: <Info size={20} className="lucide-icon" />,
 };
 
 export default function Toast() {

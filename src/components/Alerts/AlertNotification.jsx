@@ -1,3 +1,4 @@
+import { AlertTriangle } from 'lucide-react';
 // ============================================================
 // AlertNotification — Full-screen breach alert popup
 // ============================================================
@@ -14,7 +15,7 @@ export default function AlertNotification() {
     <div className="alert-notification" onClick={dismissLatestAlert}>
       <div className="alert-notification__card" onClick={(e) => e.stopPropagation()}>
         <div className="alert-notification__pulse" />
-        <div className="alert-notification__icon">🚨</div>
+        <div className="alert-notification__icon"><AlertTriangle className="lucide-icon inline-icon" size={16} /> </div>
         <h2 className="alert-notification__title">¡ALERTA DE FUGA!</h2>
         <div className="alert-notification__details">
           <div className="alert-notification__row">

@@ -1,3 +1,4 @@
+import { FileText } from 'lucide-react';
 // ============================================================
 // ReportForm — Form to create a new report from drawn geometry
 // ============================================================
@@ -55,7 +56,7 @@ export default function ReportForm({ isOpen, onClose, geometry }) {
     : 0;
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title="📝 Nuevo Reporte de Pavimento">
+    <Modal isOpen={isOpen} onClose={handleClose} title={<><FileText className="lucide-icon inline-icon" size={16} /> Nuevo Reporte de Pavimento</>}>
       <form className="report-form" onSubmit={handleSubmit} id="report-form">
         {/* Geometry preview */}
         {geometry && (

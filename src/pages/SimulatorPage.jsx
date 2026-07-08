@@ -1,3 +1,4 @@
+import { Shield } from 'lucide-react';
 // ============================================================
 // SimulatorPage — GPS Simulator for demo testing
 // ============================================================
@@ -25,7 +26,7 @@ export default function SimulatorPage() {
           paddingBottom: 16,
           borderBottom: '1px solid var(--border)',
         }}>
-          <h1 style={{ fontSize: '1.3rem', margin: 0 }}>🛡️ GeoGuard — Simulador</h1>
+          <h1 style={{ fontSize: '1.3rem', margin: 0 }}><Shield className="lucide-icon inline-icon" size={16} /> GeoGuard — Simulador</h1>
           <Link
             to="/"
             style={{

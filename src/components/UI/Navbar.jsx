@@ -4,6 +4,7 @@
 
 import { NavLink } from 'react-router-dom';
 import { useEffect } from 'react';
+import { Map, BarChart2 } from 'lucide-react';
 import { useReports } from '../../context/ReportContext';
 import './Navbar.css';
 
@@ -36,7 +37,7 @@ export default function Navbar() {
   return (
     <nav className="navbar" id="main-navbar">
       <div className="navbar__brand">
-        <span className="navbar__logo">🛣️</span>
+        <span className="navbar__logo"><Map size={28} className="lucide-icon text-accent" /></span>
         <span className="navbar__title">
           Pavimento GIS
           <span className="navbar__subtitle">Sistema de Reportes</span>
@@ -52,7 +53,7 @@ export default function Navbar() {
           }
           id="nav-map"
         >
-          🗺️ Mapa
+          <Map className="lucide-icon inline-icon" size={18} /> Mapa
         </NavLink>
         <NavLink
           to="/dashboard"
@@ -61,7 +62,7 @@ export default function Navbar() {
           }
           id="nav-dashboard"
         >
-          📊 Dashboard
+          <BarChart2 className="lucide-icon inline-icon" size={18} /> Dashboard
         </NavLink>
       </div>
 

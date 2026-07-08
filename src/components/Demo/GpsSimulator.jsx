@@ -1,3 +1,4 @@
+import { Circle, MapPin, Footprints } from 'lucide-react';
 // ============================================================
 // GpsSimulator — Demo tool to simulate GPS positions
 // ============================================================
@@ -42,7 +43,7 @@ export default function GpsSimulator() {
       const result = await sendGpsPosition(selectedInmate, lat, lng, 10);
       setLastResult(result);
       if (!result.inside) {
-        toast.error(`🚨 ¡FUERA DE ZONA! Distancia: ${Math.round(result.distanceMeters)}m`);
+        toast.error(` ¡FUERA DE ZONA! Distancia: ${Math.round(result.distanceMeters)}m`);
       }
     } catch (err) {
       toast.error(err.message);
@@ -173,13 +174,13 @@ export default function GpsSimulator() {
               className={`simulator-mode-btn ${mode === 'manual' ? 'active' : ''}`}
               onClick={() => setMode('manual')}
             >
-              📍 Manual
+              <MapPin className="lucide-icon inline-icon" size={16} /> Manual
             </button>
             <button
               className={`simulator-mode-btn ${mode === 'auto' ? 'active' : ''}`}
               onClick={() => setMode('auto')}
             >
-              🚶 Auto-Walk
+              <Footprints className="lucide-icon inline-icon" size={16} /> Auto-Walk
             </button>
             <button
               className={`simulator-mode-btn ${mode === 'phone' ? 'active' : ''}`}
@@ -192,10 +193,10 @@ export default function GpsSimulator() {
           {mode === 'manual' && (
             <div className="simulator-actions">
               <button className="btn btn-success" onClick={sendInsidePosition}>
-                🟢 Enviar DENTRO de zona
+                <Circle className="lucide-icon inline-icon" size={16} /> Enviar DENTRO de zona
               </button>
               <button className="btn btn-danger" onClick={sendOutsidePosition}>
-                🔴 Enviar FUERA de zona
+                <Circle className="lucide-icon inline-icon" size={16} /> Enviar FUERA de zona
               </button>
             </div>
           )}
@@ -204,7 +205,7 @@ export default function GpsSimulator() {
             <div className="simulator-actions">
               {!autoRunning ? (
                 <button className="btn btn-warning" onClick={startAutoWalk}>
-                  🚶 Iniciar Auto-Walk (sale de la zona gradualmente)
+                  <Footprints className="lucide-icon inline-icon" size={16} /> Iniciar Auto-Walk (sale de la zona gradualmente)
                 </button>
               ) : (
                 <button className="btn btn-danger" onClick={stopAutoWalk}>
@@ -236,7 +237,7 @@ export default function GpsSimulator() {
 
           {lastResult && (
             <div className={`simulator-result ${lastResult.inside ? 'inside' : 'outside'}`}>
-              <span>{lastResult.inside ? '🟢 DENTRO' : '🔴 FUERA'}</span>
+              <span>{lastResult.inside ? <><Circle className="lucide-icon inline-icon" size={16} /> DENTRO</> : <><Circle className="lucide-icon inline-icon" size={16} /> FUERA</>}</span>
               {!lastResult.inside && (
                 <span> — {Math.round(lastResult.distanceMeters)}m de distancia</span>
               )}

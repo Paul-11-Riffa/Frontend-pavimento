@@ -1,3 +1,4 @@
+import { Trash2 } from 'lucide-react';
 // ============================================================
 // ReportPopup — Popup displayed when clicking a report on the map
 // ============================================================
@@ -276,7 +277,7 @@ export default function ReportPopup() {
               onClick={() => setShowDeleteConfirm(true)}
               disabled={isProcessing}
             >
-              🗑️ Eliminar
+              <Trash2 className="lucide-icon inline-icon" size={16} /> Eliminar
             </button>
           </div>
         </div>

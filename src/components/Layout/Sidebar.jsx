@@ -1,3 +1,4 @@
+import { AlertTriangle, Gamepad2, User, Shield, Building } from 'lucide-react';
 // ============================================================
 // Sidebar — Main sidebar with tabs for Zones, Inmates, Alerts
 // ============================================================
@@ -13,10 +14,10 @@ import SimulationTab from '../Simulation/SimulationTab';
 import './Sidebar.css';
 
 const TABS = [
-  { id: 'zones', label: 'Zonas', icon: '🏢' },
-  { id: 'inmates', label: 'Reos', icon: '👤' },
-  { id: 'alerts', label: 'Alertas', icon: '🚨' },
-  { id: 'simulation', label: 'Simulación', icon: '🎮' },
+  { id: 'zones', label: 'Zonas', icon: <Building className="lucide-icon inline-icon" size={16} /> },
+  { id: 'inmates', label: 'Reos', icon: <User className="lucide-icon inline-icon" size={16} /> },
+  { id: 'alerts', label: 'Alertas', icon: <AlertTriangle className="lucide-icon inline-icon" size={16} /> },
+  { id: 'simulation', label: 'Simulación', icon: <Gamepad2 className="lucide-icon inline-icon" size={16} /> },
 ];
 
 export default function Sidebar() {
@@ -34,7 +35,7 @@ export default function Sidebar() {
     <div className="sidebar" id="sidebar" style={{ display: 'flex', flexDirection: 'column' }}>
       <div className="sidebar__header">
         <h1 className="sidebar__title">
-          <span className="sidebar__logo">🛡️</span>
+          <span className="sidebar__logo"><Shield className="lucide-icon inline-icon" size={16} /> </span>
           GeoGuard
         </h1>
         <div className={`sidebar__ws-status ${wsConnected ? 'connected' : 'disconnected'}`}>

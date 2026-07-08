@@ -1,3 +1,4 @@
+import { AlertTriangle, AlertCircle, Circle, Building } from 'lucide-react';
 // ============================================================
 // MapView — Main map with zones, inmate positions, and tracking
 // ============================================================
@@ -51,11 +52,11 @@ function ZoneLayer() {
         }}
       >
         <Tooltip permanent direction="center" className="zone-tooltip">
-          🏢 {feature.properties.name}
+          <Building className="lucide-icon inline-icon" size={16} /> {feature.properties.name}
         </Tooltip>
         <Popup>
           <div className="zone-popup">
-            <h3>🏢 {feature.properties.name}</h3>
+            <h3><Building className="lucide-icon inline-icon" size={16} /> {feature.properties.name}</h3>
             <p>{feature.properties.description || 'Sin descripción'}</p>
             <div className="zone-popup__meta">
               <span>Estado: <strong>{feature.properties.status}</strong></span>
@@ -90,12 +91,12 @@ function InmateMarkers() {
         }}
       >
         <Tooltip direction="top" offset={[0, -10]}>
-          <span>{isInside ? '🟢' : '🔴'} {pos.inmateName || pos.inmateId}</span>
+          <span>{isInside ? <><Circle className="lucide-icon inline-icon" size={16} /> </> : <><Circle className="lucide-icon inline-icon" size={16} /> </>} {pos.inmateName || pos.inmateId}</span>
         </Tooltip>
         <Popup>
           <div className="inmate-popup">
-            <h3>{isInside ? '🟢' : '🚨'} {pos.inmateName}</h3>
-            <p><strong>Estado:</strong> {isInside ? 'Dentro de zona' : '⚠️ FUERA DE ZONA'}</p>
+            <h3>{isInside ? <><Circle className="lucide-icon inline-icon" size={16} /> </> : <><AlertTriangle className="lucide-icon inline-icon" size={16} /> </>} {pos.inmateName}</h3>
+            <p><strong>Estado:</strong> {isInside ? 'Dentro de zona' : <><AlertCircle className="lucide-icon inline-icon" size={16} /> FUERA DE ZONA</>}</p>
             <p><strong>Zona:</strong> {pos.zoneName || 'No asignada'}</p>
             <p><strong>Última posición:</strong> {new Date(pos.recordedAt).toLocaleTimeString()}</p>
             {pos.accuracy && <p><strong>Precisión:</strong> {Math.round(pos.accuracy)}m</p>}

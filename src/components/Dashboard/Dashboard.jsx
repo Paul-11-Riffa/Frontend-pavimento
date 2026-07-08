@@ -1,3 +1,4 @@
+import { AlertCircle, CheckCircle2, BarChart2, ClipboardList, X } from 'lucide-react';
 // ============================================================
 // Dashboard — Stats and overview page
 // ============================================================
@@ -68,7 +69,7 @@ export default function Dashboard() {
   return (
     <div className="dashboard" id="dashboard">
       <div className="dashboard__header">
-        <h1 className="dashboard__title">📊 Dashboard</h1>
+        <h1 className="dashboard__title"><BarChart2 className="lucide-icon inline-icon" size={16} /> Dashboard</h1>
         <p className="dashboard__subtitle">
           Resumen general del estado de reportes de pavimento
         </p>
@@ -113,7 +114,7 @@ export default function Dashboard() {
       <div className="dashboard__grid">
         {/* By Status */}
         <div className="dashboard__section">
-          <h2 className="dashboard__section-title">📋 Por Estado</h2>
+          <h2 className="dashboard__section-title"><ClipboardList className="lucide-icon inline-icon" size={16} /> Por Estado</h2>
           <div className="distribution">
             {REPORT_STATUSES.map((s) => {
               const count = stats.byStatus[s.value] || 0;
@@ -143,7 +144,7 @@ export default function Dashboard() {
 
         {/* By Damage Level */}
         <div className="dashboard__section">
-          <h2 className="dashboard__section-title">⚠️ Por Nivel de Daño</h2>
+          <h2 className="dashboard__section-title"><AlertCircle className="lucide-icon inline-icon" size={16} /> Por Nivel de Daño</h2>
           <div className="distribution">
             {DAMAGE_LEVELS.map((d) => {
               const count = stats.byDamage[d.value] || 0;
@@ -181,7 +182,7 @@ export default function Dashboard() {
               isHealthy ? 'health-card__indicator--ok' : 'health-card__indicator--error'
             }`}
           >
-            {isHealthy ? '✅' : '❌'}
+            {isHealthy ? <><CheckCircle2 className="lucide-icon inline-icon" size={16} /> </> : <><X className="lucide-icon inline-icon" size={16} /> </>}
           </div>
           <div className="health-card__info">
             <p className="health-card__status">

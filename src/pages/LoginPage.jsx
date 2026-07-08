@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
+import { Shield, Eye, EyeOff } from 'lucide-react';
 import './LoginPage.css';
 
 export default function LoginPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -45,7 +47,7 @@ export default function LoginPage() {
     <div className="login-container">
       <div className="login-glass-card">
         <div className="login-header">
-          <div className="shield-icon">🛡️</div>
+          <div className="shield-icon"><Shield size={48} /></div>
           <h2>GeoGuard</h2>
           <p>Sistema de Monitoreo Táctico</p>
         </div>
@@ -63,14 +65,24 @@ export default function LoginPage() {
           </div>
           <div className="form-group">
             <label htmlFor="password">Contraseña de Acceso</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              required
-            />
+            <div className="password-input-wrapper">
+              <input
+                type={showPassword ? "text" : "password"}
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                required
+              />
+              <button 
+                type="button" 
+                className="password-toggle-btn"
+                onClick={() => setShowPassword(!showPassword)}
+                tabIndex="-1"
+              >
+                {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+              </button>
+            </div>
           </div>
           <button type="submit" className="login-button" disabled={loading}>
             {loading ? 'Verificando...' : 'INICIAR SESIÓN'}

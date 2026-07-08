@@ -13,6 +13,7 @@
     "@geoman-io/leaflet-geoman-free": "^2.19.3",
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "leaflet": "^1.9.4",
+    "lucide-react": "^1.23.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-leaflet": "^5.0.0",

@@ -200,16 +200,20 @@ export function MonitoringProvider({ children }) {
 
   // ─── Initial Load ────────────────────────────────────────────────────────
   useEffect(() => {
+    if (!token) return;
+    
     setLoading(true);
     Promise.all([loadZones(), loadInmates(), loadPositions(), loadAlerts(), loadAlertStats()])
       .finally(() => setLoading(false));
-  }, [loadZones, loadInmates, loadPositions, loadAlerts, loadAlertStats]);
+  }, [loadZones, loadInmates, loadPositions, loadAlerts, loadAlertStats, token]);
 
   // ─── Periodic position refresh ───────────────────────────────────────────
   useEffect(() => {
+    if (!token) return;
+    
     const interval = setInterval(loadPositions, 10000);
     return () => clearInterval(interval);
-  }, [loadPositions]);
+  }, [loadPositions, token]);
 
   const value = {
     // State

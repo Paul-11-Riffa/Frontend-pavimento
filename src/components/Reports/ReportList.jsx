@@ -1,3 +1,4 @@
+import { ClipboardList, Search } from 'lucide-react';
 // ============================================================
 // ReportList — Sidebar list of reports with filters
 // ============================================================
@@ -66,7 +67,7 @@ export default function ReportList({ onFlyToReport }) {
       {/* Header with filters */}
       <div className="report-list__header">
         <div className="report-list__title">
-          📋 Reportes
+          <ClipboardList className="lucide-icon inline-icon" size={16} /> Reportes
           <span className="report-list__count">{totalCount}</span>
         </div>
 
@@ -101,7 +102,7 @@ export default function ReportList({ onFlyToReport }) {
         </div>
 
         <div className="report-list__search-wrapper">
-          <span className="report-list__search-icon">🔍</span>
+          <span className="report-list__search-icon"><Search className="lucide-icon inline-icon" size={16} /> </span>
           <input
             type="text"
             className="report-list__search"

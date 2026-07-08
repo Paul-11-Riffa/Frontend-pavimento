@@ -1,3 +1,4 @@
+import { AlertCircle, CheckCircle2, User, Loader, Building } from 'lucide-react';
 // ============================================================
 // InmateForm — Modal form to register a new inmate
 // ============================================================
@@ -50,7 +51,7 @@ export default function InmateForm({ isOpen, onClose }) {
   return (
     <div className="form-overlay" onClick={onClose}>
       <div className="form-modal" onClick={(e) => e.stopPropagation()}>
-        <h2 className="form-modal__title">👤 Registrar Nuevo Reo</h2>
+        <h2 className="form-modal__title"><User className="lucide-icon inline-icon" size={16} /> Registrar Nuevo Reo</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="inmate-name">Nombre completo *</label>
@@ -86,13 +87,13 @@ export default function InmateForm({ isOpen, onClose }) {
               <option value="">Seleccionar zona...</option>
               {activeZones.map((z) => (
                 <option key={z.id} value={z.id}>
-                  🏢 {z.properties.name}
+                  <Building className="lucide-icon inline-icon" size={16} /> {z.properties.name}
                 </option>
               ))}
             </select>
             {activeZones.length === 0 && (
               <p style={{ color: '#f87171', fontSize: '0.75rem', marginTop: 4 }}>
-                ⚠️ No hay zonas activas. Crea una zona primero.
+                <AlertCircle className="lucide-icon inline-icon" size={16} /> No hay zonas activas. Crea una zona primero.
               </p>
             )}
           </div>
@@ -101,7 +102,7 @@ export default function InmateForm({ isOpen, onClose }) {
               Cancelar
             </button>
             <button type="submit" className="btn btn-primary" disabled={saving || activeZones.length === 0}>
-              {saving ? '⏳ Guardando...' : '✅ Registrar'}
+              {saving ? <><Loader className="lucide-icon inline-icon" size={16} /> Guardando...</> : <><CheckCircle2 className="lucide-icon inline-icon" size={16} /> Registrar</>}
             </button>
           </div>
         </form>

@@ -1,3 +1,4 @@
+import { CheckCircle2, Loader, Building } from 'lucide-react';
 // ============================================================
 // ZoneForm — Modal form to name a new restricted zone
 // ============================================================
@@ -43,7 +44,7 @@ export default function ZoneForm({ isOpen, onClose, geometry }) {
   return (
     <div className="form-overlay" onClick={onClose}>
       <div className="form-modal" onClick={(e) => e.stopPropagation()}>
-        <h2 className="form-modal__title">🏢 Nueva Zona Restringida</h2>
+        <h2 className="form-modal__title"><Building className="lucide-icon inline-icon" size={16} /> Nueva Zona Restringida</h2>
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="zone-name">Nombre de la zona *</label>
@@ -72,7 +73,7 @@ export default function ZoneForm({ isOpen, onClose, geometry }) {
               Cancelar
             </button>
             <button type="submit" className="btn btn-primary" disabled={saving}>
-              {saving ? '⏳ Validando...' : '✅ Crear Zona'}
+              {saving ? <><Loader className="lucide-icon inline-icon" size={16} /> Validando...</> : <><CheckCircle2 className="lucide-icon inline-icon" size={16} /> Crear Zona</>}
             </button>
           </div>
         </form>

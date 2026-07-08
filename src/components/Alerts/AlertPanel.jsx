@@ -1,3 +1,4 @@
+import { AlertTriangle, CheckCircle2, Eye } from 'lucide-react';
 // ============================================================
 // AlertPanel — Real-time alert list in sidebar
 // ============================================================
@@ -33,7 +34,7 @@ export default function AlertPanel() {
 
       {alerts.length === 0 ? (
         <div className="empty-state">
-          <div className="empty-state__icon">✅</div>
+          <div className="empty-state__icon"><><CheckCircle2 className="lucide-icon inline-icon" size={16} /></> </div>
           <p className="empty-state__text">
             No hay alertas.<br />
             Todos los reos están dentro de sus zonas.
@@ -54,7 +55,7 @@ export default function AlertPanel() {
             <div className="list-card__header">
               <div>
                 <h3 className="list-card__title">
-                  {alert.status === 'activa' ? '🚨' : alert.status === 'reconocida' ? '👁️' : '✅'}{' '}
+                  {alert.status === 'activa' ? <><AlertTriangle className="lucide-icon inline-icon" size={16} /> </> : alert.status === 'reconocida' ? <><Eye className="lucide-icon inline-icon" size={16} /> </> : <><CheckCircle2 className="lucide-icon inline-icon" size={16} /> </>}{' '}
                   {alert.inmateName}
                 </h3>
                 <p className="list-card__subtitle">
@@ -75,14 +76,14 @@ export default function AlertPanel() {
                     className="btn btn-warning btn-sm"
                     onClick={() => acknowledgeAlert(alert.id)}
                   >
-                    👁️ Reconocer
+                    <><Eye className="lucide-icon inline-icon" size={16} /> Reconocer</>
                   </button>
                 )}
                 <button
                   className="btn btn-success btn-sm"
                   onClick={() => resolveAlert(alert.id)}
                 >
-                  ✅ Resolver
+                  <><CheckCircle2 className="lucide-icon inline-icon" size={16} /> Resolver</>
                 </button>
               </div>
             )}

@@ -3,6 +3,7 @@
 // ============================================================
 
 import { useMonitoring } from '../../context/MonitoringContext';
+import { Building, User, Calendar, Trash2 } from 'lucide-react';
 
 export default function ZoneList() {
   const { zones, deleteZone } = useMonitoring();
@@ -11,7 +12,7 @@ export default function ZoneList() {
   if (features.length === 0) {
     return (
       <div className="empty-state">
-        <div className="empty-state__icon">🏢</div>
+        <div className="empty-state__icon"><Building className="lucide-icon inline-icon" size={16} /></div>
         <p className="empty-state__text">
           No hay zonas restringidas.<br />
           Dibuja un polígono en el mapa para crear una.
@@ -29,7 +30,7 @@ export default function ZoneList() {
         <div key={feature.id} className="list-card">
           <div className="list-card__header">
             <div>
-              <h3 className="list-card__title">🏢 {feature.properties.name}</h3>
+              <h3 className="list-card__title"><Building className="lucide-icon inline-icon" size={16} /> {feature.properties.name}</h3>
               <p className="list-card__subtitle">{feature.properties.description || 'Sin descripción'}</p>
             </div>
             <span className={`status-badge ${feature.properties.status}`}>
@@ -37,15 +38,15 @@ export default function ZoneList() {
             </span>
           </div>
           <div className="list-card__meta">
-            <span>👤 {feature.properties.inmateCount} reo(s)</span>
-            <span>📅 {new Date(feature.properties.createdAt).toLocaleDateString()}</span>
+            <span><User className="lucide-icon inline-icon" size={16} /> {feature.properties.inmateCount} reo(s)</span>
+            <span><Calendar className="lucide-icon inline-icon" size={16} /> {new Date(feature.properties.createdAt).toLocaleDateString()}</span>
           </div>
           <div className="list-card__actions">
             <button
               className="btn btn-danger btn-sm"
               onClick={() => { if (confirm('¿Eliminar esta zona?')) deleteZone(feature.id); }}
             >
-              🗑️ Eliminar
+              <Trash2 className="lucide-icon inline-icon" size={16} /> Eliminar
             </button>
           </div>
         </div>

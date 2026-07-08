@@ -5,6 +5,7 @@
 import { useState, useCallback } from 'react';
 import { useMonitoring } from '../../context/MonitoringContext';
 import { useToast } from '../../context/ToastContext';
+import { AlertTriangle, AlertCircle, CheckCircle2, Circle, Gamepad2, User, Inbox, MapPin, Upload, Loader, Footprints, Lightbulb, BarChart2 } from 'lucide-react';
 import './SimulationTab.css';
 
 export default function SimulationTab() {
@@ -45,18 +46,18 @@ export default function SimulationTab() {
 
       if (result.alert) {
         toast.error(
-          `🚨 ¡ALERTA ACTIVA!\n${result.alert.inmateName} se salió de la zona.\nDistancia: ${Math.round(result.alert.distanceMeters)}m`,
+          `¡ALERTA ACTIVA!\n${result.alert.inmateName} se salió de la zona.\nDistancia: ${Math.round(result.alert.distanceMeters)}m`,
           'error',
           5000
         );
       } else if (!result.inside) {
         toast.warning(
-          `⚠️ FUERA de zona\nDistancia: ${Math.round(result.distanceMeters)}m`,
+          `FUERA de zona\nDistancia: ${Math.round(result.distanceMeters)}m`,
           'warning',
           3000
         );
       } else {
-        toast.success('✅ Dentro de zona', 'success', 2000);
+        toast.success('Dentro de zona', 'success', 2000);
       }
     } catch (err) {
       toast.error('Error: ' + err.message);
@@ -112,7 +113,7 @@ export default function SimulationTab() {
 
         if (result.alert) {
           toast.error(
-            `🚨 ¡ALERTA GENERADA EN EL PASO ${i + 1}!`,
+            `¡ALERTA GENERADA EN EL PASO ${i + 1}!`,
             'error',
             3000
           );
@@ -128,7 +129,7 @@ export default function SimulationTab() {
   return (
     <div className="simulation-tab">
       <div className="simulation__section">
-        <h3 className="simulation__title">🎮 Seleccionar Reo</h3>
+        <h3 className="simulation__title"><Gamepad2 className="lucide-icon inline-icon" size={20} /> Seleccionar Reo</h3>
 
         <div className="form-group">
           <select
@@ -143,8 +144,7 @@ export default function SimulationTab() {
             <option value="">-- Seleccionar reo --</option>
             {activeInmates.map((inmate) => (
               <option key={inmate.id} value={inmate.id}>
-                👤 {inmate.name}
-                {inmate.zoneName && ` (${inmate.zoneName})`}
+                {inmate.name} {inmate.zoneName && ` (${inmate.zoneName})`}
               </option>
             ))}
           </select>
@@ -152,7 +152,7 @@ export default function SimulationTab() {
 
         {activeInmates.length === 0 && (
           <div className="simulation__empty">
-            <p>📭 No hay reos activos.</p>
+            <p><Inbox className="lucide-icon inline-icon" size={16} /> No hay reos activos.</p>
             <small>Crea un reo en la pestaña "Reos" primero.</small>
           </div>
         )}
@@ -161,7 +161,7 @@ export default function SimulationTab() {
       {selectedInmate && selectedZone && (
         <>
           <div className="simulation__section">
-            <h3 className="simulation__title">📍 Información</h3>
+            <h3 className="simulation__title"><MapPin className="lucide-icon inline-icon" size={20} /> Información</h3>
 
             <div className="simulation__info">
               <div className="info-item">
@@ -175,14 +175,14 @@ export default function SimulationTab() {
               <div className="info-item">
                 <span className="info-label">Estado:</span>
                 <span className={`info-value ${selectedInmateData?.status === 'fugado' ? 'danger' : 'success'}`}>
-                  {selectedInmateData?.status === 'fugado' ? '🚨 Fugado' : '✅ Activo'}
+                  {selectedInmateData?.status === 'fugado' ? <><AlertTriangle className="lucide-icon inline-icon" size={16} /> Fugado</> : <><CheckCircle2 className="lucide-icon inline-icon" size={16} /> Activo</>}
                 </span>
               </div>
             </div>
           </div>
 
           <div className="simulation__section">
-            <h3 className="simulation__title">📤 Enviar Posición</h3>
+            <h3 className="simulation__title"><Upload className="lucide-icon inline-icon" size={20} /> Enviar Posición</h3>
 
             <div className="simulation__buttons">
               <button
@@ -190,14 +190,14 @@ export default function SimulationTab() {
                 onClick={handleSendInside}
                 disabled={loading}
               >
-                🟢 DENTRO de zona
+                <Circle className="lucide-icon inline-icon fill-green-500" size={16} /> DENTRO de zona
               </button>
               <button
                 className="btn btn-danger simulation__btn"
                 onClick={handleSendOutside}
                 disabled={loading}
               >
-                🔴 FUERA de zona
+                <Circle className="lucide-icon inline-icon fill-red-500" size={16} /> FUERA de zona
               </button>
             </div>
 
@@ -206,21 +206,21 @@ export default function SimulationTab() {
               onClick={handleSimulateWalk}
               disabled={loading}
             >
-              {loading ? '⏳ Simulando...' : '🚶 Simular Caminata'}
+              {loading ? <><Loader className="lucide-icon inline-icon animate-spin" size={16} /> Simulando...</> : <><Footprints className="lucide-icon inline-icon" size={16} /> Simular Caminata</>}
             </button>
 
             <p className="simulation__hint">
-              💡 Haz click en los botones para simular movimiento del reo.
+              <Lightbulb className="lucide-icon inline-icon" size={16} /> Haz click en los botones para simular movimiento del reo.
             </p>
           </div>
 
           {lastResult && (
             <div className="simulation__section">
-              <h3 className="simulation__title">📊 Último Resultado</h3>
+              <h3 className="simulation__title"><BarChart2 className="lucide-icon inline-icon" size={20} /> Último Resultado</h3>
 
               <div className={`simulation__result ${lastResult.inside ? 'inside' : 'outside'}`}>
                 <div className="result-status">
-                  {lastResult.inside ? '🟢 DENTRO' : '🔴 FUERA'}
+                  {lastResult.inside ? <><Circle className="lucide-icon inline-icon fill-green-500" size={16} /> DENTRO</> : <><Circle className="lucide-icon inline-icon fill-red-500" size={16} /> FUERA</>}
                 </div>
 
                 {!lastResult.inside && (
@@ -230,7 +230,7 @@ export default function SimulationTab() {
                     </p>
                     {lastResult.alert && (
                       <p style={{ color: '#ef4444', marginTop: 8 }}>
-                        <strong>🚨 ALERTA GENERADA</strong>
+                        <strong><AlertTriangle className="lucide-icon inline-icon" size={16} /> ALERTA GENERADA</strong>
                       </p>
                     )}
                   </div>
@@ -243,7 +243,7 @@ export default function SimulationTab() {
 
       {selectedInmate && !selectedZone && (
         <div className="simulation__empty">
-          <p>⚠️ El reo no tiene zona asignada.</p>
+          <p><AlertCircle className="lucide-icon inline-icon" size={16} /> El reo no tiene zona asignada.</p>
           <small>Asigna una zona al reo en la pestaña "Reos".</small>
         </div>
       )}
